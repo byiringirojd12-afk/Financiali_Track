@@ -40,6 +40,8 @@ npm run lint
 npm run build
 ```
 
+For GitHub Pages deployment, repository secrets, Supabase redirect allowlisting, and the production security gate, see [GITHUB_PAGES_DEPLOYMENT.md](./GITHUB_PAGES_DEPLOYMENT.md).
+
 ## Financial rules
 
 - Money is represented by integer RWF amounts and parsed without floating-point arithmetic.
