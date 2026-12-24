@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
-import { BrowserRouter, NavLink, Route, Routes, Navigate } from 'react-router-dom'
+import { HashRouter, NavLink, Route, Routes, Navigate } from 'react-router-dom'
 import {
   Bell, LayoutDashboard, WalletCards, ArrowLeftRight, PieChart,
   Target, ReceiptText, Settings, LogOut, Plus, Menu, X, Trash2, Pencil, Search
@@ -53,7 +53,7 @@ function App() {
   }
   if (loading) return <div className="loading">Loading FINTRACK...</div>
   if (!user) return <AuthScreen notice={authNotice} />
-  return <BrowserRouter><AuthenticatedApp user={user} onSignOutNotice={setAuthNotice} /></BrowserRouter>
+  return <HashRouter><AuthenticatedApp user={user} onSignOutNotice={setAuthNotice} /></HashRouter>
 }
 
 export function PasswordRecoveryScreen({ onComplete }: { onComplete: () => void }) {
@@ -142,7 +142,7 @@ function AuthScreen({ notice = '' }: { notice?: string }) {
     setBusy(true)
     setError('')
     const { error } = await supabase!.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/`,
+      redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}`,
     })
     setResetSent(!error)
     if (error) setError(error.message)
