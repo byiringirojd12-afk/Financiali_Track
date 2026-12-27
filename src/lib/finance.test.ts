@@ -117,8 +117,20 @@ describe('FINTRACK financial scenario', () => {
       { type: 'expense' as const, category_id: 'transport', transaction_date: '2026-12-04', amount: 3000 },
     ]
 
-    const spent = calculateBudgetSpent(transactions, 'food', '2026-12')
+    const spent = calculateBudgetSpent(transactions, 'food', 'monthly', '2026-12-12')
     expect(spent).toBe(12000)
     expect(calculateBudgetRemaining(10000, spent)).toBe(0)
+  })
+
+  it('calculates weekly spending within Monday-to-Sunday date boundaries', () => {
+    const transactions = [
+      { type: 'expense' as const, category_id: 'food', transaction_date: '2026-12-07', amount: 1000 },
+      { type: 'expense' as const, category_id: 'food', transaction_date: '2026-12-13', amount: 2000 },
+      { type: 'expense' as const, category_id: 'food', transaction_date: '2026-12-14', amount: 4000 },
+      { type: 'income' as const, category_id: 'food', transaction_date: '2026-12-09', amount: 8000 },
+    ]
+
+    expect(calculateBudgetSpent(transactions, 'food', 'weekly', '2026-12-13')).toBe(3000)
+    expect(calculateBudgetSpent(transactions, 'food', 'weekly', '2026-12-14')).toBe(4000)
   })
 })

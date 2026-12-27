@@ -17,7 +17,7 @@ FINTRACK is a responsive React + TypeScript personal finance application with Su
    ```powershell
    npm install
    ```
-2. Copy `.env.example` to `.env.local` and add the public Supabase project URL and anonymous key.
+2. Copy `.env.example` to `.env.local`; its configuration values are blank intentionally. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` only for the environment you intend to use. Use staging for all database verification; never run CRUD tests against production.
 3. Use a dedicated staging Supabase project for database validation. Link the CLI to staging and apply all migrations there before considering production:
    ```powershell
    npx supabase link --project-ref <STAGING_PROJECT_REF>

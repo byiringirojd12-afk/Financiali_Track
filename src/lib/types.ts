@@ -37,6 +37,8 @@ export interface Transaction {
   transaction_date: string
   notes: string | null
   created_at: string
+  voided_at: string | null
+  replaces_transaction_id: string | null
 }
 
 export interface Budget {
