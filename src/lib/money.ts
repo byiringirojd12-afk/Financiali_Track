@@ -10,8 +10,9 @@ export function formatMoney(amount: Money, currency = 'RWF'): string {
 }
 
 export function parseMoney(value: string): Money | null {
-  const normalized = value.replace(/[\s,_]/g, '').replace(/,/g, '')
-  if (!/^\d+$/.test(normalized)) return null
-  const parsed = Number(normalized)
+  const normalized = value.trim()
+  if (!/^(?:\d+|\d{1,3}([,_ ])\d{3}(?:\1\d{3})*)$/.test(normalized)) return null
+  const digits = normalized.replace(/[,_ ]/g, '')
+  const parsed = Number(digits)
   return Number.isSafeInteger(parsed) ? parsed : null
 }

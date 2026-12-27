@@ -1,3 +1,5 @@
+import { getCalendarPeriodRange } from './dates'
+
 export interface AccountBalanceState {
   [accountId: string]: number
 }
@@ -12,13 +14,16 @@ export interface BudgetTransaction {
 export function calculateBudgetSpent(
   transactions: readonly BudgetTransaction[],
   categoryId: string,
-  month: string,
+  period: 'monthly' | 'weekly',
+  date: string,
 ): number {
+  const range = getCalendarPeriodRange(period, date)
   return transactions.reduce((total, transaction) => {
     if (
       transaction.type === 'expense'
       && transaction.category_id === categoryId
-      && transaction.transaction_date.startsWith(month)
+      && transaction.transaction_date >= range.start
+      && transaction.transaction_date <= range.end
     ) return total + transaction.amount
     return total
   }, 0)
